@@ -1,0 +1,152 @@
+.glass-carousel {
+  --panel: min(82vw, 110.4svh);
+  --step: calc(var(--panel) * 1.055);
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e7e1d7;
+}
+
+.glass-carousel__canvas,
+.glass-carousel__fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glass-carousel__fallback img {
+  position: absolute;
+  width: var(--panel);
+  max-width: none;
+  height: calc(var(--panel) / 1.84);
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  object-fit: cover;
+}
+
+.glass-carousel__fallback img:first-child {
+  margin-left: calc(-1 * var(--step));
+}
+.glass-carousel__fallback img:last-child {
+  margin-left: var(--step);
+}
+
+.glass-carousel > button {
+  position: absolute;
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  width: calc((100% - var(--panel)) / 2);
+  height: 100%;
+  top: 0;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-carousel > button:focus-visible {
+  outline: 2px solid #f34213;
+  outline-offset: -4px;
+}
+
+.glass-carousel .glass-carousel__prev {
+  left: 0;
+  cursor: w-resize;
+}
+.glass-carousel .glass-carousel__next {
+  right: 0;
+  cursor: e-resize;
+}
+.glass-carousel .glass-carousel__open {
+  width: var(--panel);
+  height: calc(var(--panel) / 1.76);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.glass-carousel[data-dragging],
+.glass-carousel[data-dragging] > button {
+  cursor: grabbing;
+}
+
+.glass-carousel__caption,
+.glass-carousel__counter {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 45%);
+}
+
+.glass-carousel__caption {
+  width: 100%;
+  top: calc(15% - 2rem);
+  text-transform: uppercase;
+  animation: gallery-caption 0.48s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+.glass-carousel__caption h3,
+.glass-carousel__caption p {
+  margin: 0;
+  font:
+    400 5vw/1.2 Montreal,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.glass-carousel__caption p {
+  font-size: 1rem;
+  letter-spacing: normal;
+  opacity: 0.8;
+}
+
+.glass-carousel__counter {
+  bottom: 15%;
+  font:
+    400 1rem/1.5 system-ui,
+    sans-serif;
+  min-width: 5em;
+  padding: 0.625em 1em;
+  border-radius: 0.25em;
+  background: rgb(0 0 0 / 6%);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gallery-caption {
+  from {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 479px) {
+  .glass-carousel__caption h3 {
+    font-size: 10vw;
+  }
+  .glass-carousel > button:not(.glass-carousel__open) {
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-carousel__caption {
+    animation: none;
+  }
+}
