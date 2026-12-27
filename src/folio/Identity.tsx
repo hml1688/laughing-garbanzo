@@ -47,7 +47,7 @@ export function Badge({ lang, toggle }: { lang: Language; toggle: () => void }) 
         <EnvelopeSimpleIcon weight="fill" size={16} />
       </a>
       <div className="ft-keys">
-        <a aria-label={zh ? '返回原版' : 'Classic view'} href="/" title={zh ? '返回原版' : 'Classic view'}>
+        <a aria-label={zh ? '返回原版' : 'Classic view'} href="/classic/" title={zh ? '返回原版' : 'Classic view'}>
           <HouseIcon weight="fill" size={15} />
         </a>
         <button aria-label={zh ? 'Switch to English' : '切换为中文'} onClick={toggle}>

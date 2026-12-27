@@ -148,7 +148,7 @@ export default function App() {
     <main className="portfolio" data-page={page}>
       <header className="corners">
         {page === 'home' ? (
-          <a id="logo" className="pool-exit" href="/">
+          <a id="logo" className="pool-exit" href="/classic/">
             <Logo />
             <span>{zh ? '返回原版' : 'Back to original'}</span>
           </a>

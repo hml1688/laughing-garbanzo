@@ -11,7 +11,7 @@ const editions = [
   { id: 'folio', zh: '现在', en: 'Now' },
   { id: 'pool', zh: '泳池版', en: 'Pool', href: '/pool/' },
   { id: 'desktop', zh: '互动版', en: 'Interactive', href: '/desktop/' },
-  { id: 'classic', zh: '原版', en: 'Classic', href: '/' },
+  { id: 'classic', zh: '原版', en: 'Classic', href: '/classic/' },
 ]
 
 interface ShowcaseProps {

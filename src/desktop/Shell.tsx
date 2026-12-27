@@ -168,7 +168,7 @@ export function Header({ page, lang, toggle }: { page: string; lang: Language; t
               toggle()
             }}
           />
-          {compact && <a className="nav__item" href="/">{zh ? '返回原版' : 'Classic view'}</a>}
+          {compact && <a className="nav__item" href="/classic/">{zh ? '返回原版' : 'Classic view'}</a>}
         </div>
       </nav>
       <div className="actions">
@@ -189,7 +189,7 @@ export function Footer({ lang }: { lang: Language }) {
       </div>
       <ul className="footer__links">
         <li>
-          <a href="/">{zh ? '返回原版' : 'Classic view'}</a>
+          <a href="/classic/">{zh ? '返回原版' : 'Classic view'}</a>
         </li>
         <li>
           <a href={'https://github.com/' + site.github} target="_blank" rel="noreferrer">

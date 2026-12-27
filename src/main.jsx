@@ -16,7 +16,7 @@ function render({ App }) {
 
 // Keep imports in separate branches so Vite preloads each layout's own CSS.
 const desktop = location.pathname.startsWith(paths.home) || location.pathname === "/desktop";
-if (location.pathname === "/folio/" || location.pathname === "/folio") {
+if (location.pathname === "/" || location.pathname === "/folio/" || location.pathname === "/folio") {
   document.querySelector('meta[name="theme-color"]').content = "#151618";
   preload("/folio/allo-latin-variable.woff2", { as: "font", type: "font/woff2" });
   preload("/folio/id1-chassis.webp", { as: "image" });

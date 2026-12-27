@@ -311,7 +311,7 @@ function Resume({ lang, onRead }: Pick<PageProps, 'lang'> & ReadAction) {
       <section>
         <h1>{zh ? '郝佳杰' : 'Jiajie Hao'}</h1>
         <div className="fp-address">
-          {link('haojiajie.me', '/')}
+          {link('haojiajie.me', '/classic/')}
           {link(site.email, 'mailto:' + site.email)}
           {link(site.phone, 'tel:' + site.phone.replaceAll(' ', ''))}
         </div>
