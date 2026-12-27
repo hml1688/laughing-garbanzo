@@ -14,6 +14,12 @@ React、TypeScript 和 Vite 单页站。中文为默认语言，访客切换后�
 
 [泳池版源码](src/pool-edition/)按路径加载，复用本站的语言偏好、项目资料和完整案例。主题与本地留言分别使用 `pool-theme` 和 `jiajie-pool-notes`。部署时和互动版一样，需将 `/pool/` 的 HTML 请求回退到 `index.html`，模型等静态文件由原路径提供。参考代码及素材说明见[来源记录](docs/sources.md)。
 
+## 档案版
+
+从首页底部带橙色文件夹的「档案版」进入 `/folio/`，房子键返回原版。桌面上拖动空白处可平移，拖动物件可以重新摆放。点击文件夹展开作品，点空白处或按 Esc 收起。纸飞机打开项目展览，小车切换不同版本。右下角可以切换主题和调节光照。手机采用竖向排列，可直接点按文件夹、简历和笔记。
+
+[档案版源码](src/folio/)独立按路由加载，共用项目资料、语言和 ProjecTo 案例。主题偏好保存在 `hjj-folio-theme`。参考 [rickyzhang.me](https://rickyzhang.me/)，详见[素材说明](docs/folio/sources.md)与[视觉验收](docs/folio/design-qa.md)。
+
 ## ProjecTo
 
 「精选项目」第一张是从本地 `qijie.wang` 移植的 ProjecTo。轮播使用 [projecto.webp](public/projects/projecto.webp)。点击封面后，本站的详情弹窗按需加载[双语案例](src/projecto/ProjectoCaseStudy.tsx)，可在其中滚动浏览视频、操作三维机械臂和查看原型记录。案例沿用本站的语言、关闭和下一个项目控件。

@@ -16,7 +16,12 @@ function render({ App }) {
 
 // Keep imports in separate branches so Vite preloads each layout's own CSS.
 const desktop = location.pathname.startsWith(paths.home) || location.pathname === "/desktop";
-if (location.pathname === "/pool/" || location.pathname === "/pool") {
+if (location.pathname === "/folio/" || location.pathname === "/folio") {
+  document.querySelector('meta[name="theme-color"]').content = "#151618";
+  preload("/folio/allo-latin-variable.woff2", { as: "font", type: "font/woff2" });
+  preload("/folio/id1-chassis.webp", { as: "image" });
+  import("./folio/App").then(render);
+} else if (location.pathname === "/pool/" || location.pathname === "/pool") {
   document.querySelector('meta[name="theme-color"]').content = "#f4f4f0";
   preload("/fonts/pool/funnel-latin.woff2", { as: "font", type: "font/woff2" });
   import("./pool-edition").then(render);

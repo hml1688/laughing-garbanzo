@@ -269,6 +269,10 @@ export function App() {
           <img src="/pool/duck.png" alt="" width="32" height="32" />
           {zh ? '泳池版' : 'Pool'}
         </a>
+        <a className="glass edition-link folio-link" href="/folio/">
+          <img src="/folio/thoughts-2x.webp" alt="" width="24" height="34" />
+          {zh ? '档案版' : 'Folio'}
+        </a>
         {menuButton}
       </nav>
       <dialog

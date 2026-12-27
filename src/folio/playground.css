@@ -1,0 +1,431 @@
+/* The desk tools keep their position when the canvas moves underneath them. */
+.folio-playground {
+  --pg-ink: #1e2026;
+  --pg-soft: #25252e88;
+  --pg-subtle: #20212a12;
+  --pg-fill: linear-gradient(155deg, #ffffffdb, #ffffffad 52%, #ffffffc7);
+  --pg-rim: linear-gradient(135deg, #fffffff5, #ffffff52 30%, #00000017 52%, #ffffff47 74%, #ffffffdb);
+  --pg-shadow:
+    inset 0 1px 1px #ffffffd9, inset 0 -1px 2px #0000000f, 0 0 0 0.5px #00000014, 0 4px 14px -2px #0000001a,
+    0 1px 3px #0000000f;
+  --pg-selection: #ffffffde;
+  --pg-inset: #12162212;
+  --pg-handle: #20232a;
+  --pg-blue: #5084f7;
+  position: fixed;
+  z-index: 90;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  pointer-events: none;
+  color: var(--pg-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.folio[data-theme='dark'] .folio-playground {
+  --pg-ink: #fbfbff;
+  --pg-soft: #f1f3fc83;
+  --pg-subtle: #ffffff14;
+  --pg-fill: linear-gradient(155deg, #12141880, #0d0f1394 24%, #090b0ea8);
+  --pg-rim: linear-gradient(135deg, #ffffff7a, #ffffff1f 30%, #ffffff0a 52%, #ffffff1a 74%, #ffffff57);
+  --pg-shadow:
+    inset 0 1px 1px #ffffff38, inset 0 -1px 2px #00000059, 0 0 0 0.5px #0000006b, 0 6px 18px -2px #00000073,
+    0 2px 5px #0000004d;
+  --pg-selection: #ffffff2b;
+  --pg-inset: #0006;
+  --pg-handle: #fff;
+  --pg-blue: #5e8df7;
+}
+
+.folio-playground :is(button, input, label) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.folio-playground :is(button, input, .pg-dial):focus-visible {
+  outline: 2px solid var(--pg-blue);
+  outline-offset: 2px;
+}
+
+.folio-playground .pg-glass {
+  position: relative;
+  border-radius: 26px;
+  background: var(--pg-fill);
+  box-shadow: var(--pg-shadow);
+  -webkit-backdrop-filter: blur(8px) saturate(1.9) brightness(1.06);
+  backdrop-filter: blur(8px) saturate(1.9) brightness(1.06);
+  pointer-events: auto;
+}
+
+.pg-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--pg-rim);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.folio-playground .pg-trigger {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background-color: #080a0e;
+  background-blend-mode: multiply;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folio[data-theme='dark'] .pg-trigger {
+  background-color: transparent;
+}
+.pg-trigger[aria-expanded='true'] {
+  visibility: hidden;
+}
+.folio-playground .pg-trigger:hover {
+  transform: scale(1.05);
+}
+.folio-playground .pg-trigger:active {
+  transform: scale(0.95);
+}
+
+.pg-modes {
+  display: grid;
+  padding: 4px;
+  font-size: 15px;
+}
+.folio-playground :is(.pg-modes, .pg-tabs) label {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 100px;
+  color: color-mix(in srgb, var(--pg-ink) 64%, transparent);
+  transition:
+    color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.pg-modes label {
+  width: 40px;
+  height: 40px;
+}
+.folio-playground :is(.pg-modes, .pg-tabs) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.folio-playground :is(.pg-modes, .pg-tabs) label:has(:focus-visible) {
+  outline: 2px solid var(--pg-blue);
+}
+.folio-playground :is(.pg-modes, .pg-tabs) label:hover {
+  background: var(--pg-subtle);
+  color: var(--pg-ink);
+}
+.folio-playground :is(.pg-modes, .pg-tabs) label:has(:checked) {
+  background: var(--pg-selection);
+  box-shadow:
+    0 2px 4px #0002,
+    inset 0 1px 1px #fff3;
+  color: var(--pg-ink);
+}
+
+.folio-playground .pg-panel {
+  position: absolute;
+  bottom: 134px;
+  right: 0;
+  width: 296px;
+  height: min(468px, 100dvh - 158px);
+  display: flex;
+  flex-direction: column;
+  transform-origin: bottom right;
+  animation: pg-unfold 0.29s cubic-bezier(0.2, 0.9, 0.2, 1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(1.8) brightness(1.04);
+}
+
+.pg-tabs {
+  display: flex;
+  padding: 4px;
+  margin: 12px auto;
+  border-radius: 100px;
+  background: var(--pg-inset);
+  font-size: 12.5px;
+}
+.folio-playground .pg-tabs label {
+  height: 28px;
+  padding: 0 12px;
+  min-width: 64px;
+}
+.pg-main {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  animation: pg-switch 0.2s ease-out;
+}
+.pg-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.folio-playground .pg-actions button {
+  height: 40px;
+  border-radius: 100px;
+  display: grid;
+  place-items: center;
+  background: var(--pg-subtle);
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+.pg-actions button:first-child {
+  flex: 1;
+}
+.pg-actions button:last-child {
+  width: 40px;
+}
+.folio-playground .pg-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.folio-playground .pg-actions button:hover:enabled {
+  background: var(--pg-selection);
+}
+.pg-actions button:active:enabled {
+  transform: scale(0.96);
+}
+
+.pg-direction {
+  display: grid;
+  position: relative;
+  place-items: center;
+  height: 160px;
+  background: var(--pg-subtle);
+}
+.pg-direction output {
+  position: absolute;
+  right: 18px;
+}
+.pg-main output {
+  color: var(--pg-soft);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.pg-dial {
+  width: 126px;
+  height: 126px;
+  position: relative;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pg-ink) 3%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pg-ink) 12%, transparent);
+  touch-action: none;
+  cursor: grab;
+}
+.pg-dial:active {
+  cursor: grabbing;
+}
+.pg-dial::before,
+.pg-dial::after {
+  content: '';
+  position: absolute;
+  inset: 28px;
+  border: 1px dashed color-mix(in srgb, var(--pg-ink) 14%, transparent);
+  border-radius: 50%;
+}
+.pg-dial::after {
+  inset: 61px;
+  border: none;
+  background: var(--pg-soft);
+}
+.pg-dial span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 1px;
+  width: 50%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, var(--pg-soft));
+}
+.pg-dial span::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -15px;
+  height: 31px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--pg-ink);
+  box-shadow: 0 0 12px 3px #c4d8ff60;
+}
+
+.folio-playground .pg-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 62px;
+  margin: 0 16px;
+  padding-top: 10px;
+  gap: 2px 0;
+}
+.folio-playground .pg-range input {
+  appearance: none;
+  -webkit-appearance: none;
+  grid-column: 1/-1;
+  width: 100%;
+  height: 26px;
+  touch-action: none;
+  --rail: linear-gradient(to right, var(--pg-blue) var(--progress), var(--pg-subtle) var(--progress));
+}
+.pg-range input[data-setting='temperature'] {
+  --rail: linear-gradient(to right, #ffc456, #f6efe4 47%, #80a0ff);
+}
+.pg-range input::-webkit-slider-runnable-track {
+  background: var(--rail);
+  border-radius: 4px;
+  height: 8px;
+}
+.pg-range input::-moz-range-track {
+  background: var(--rail);
+  border-radius: 4px;
+  height: 8px;
+}
+.pg-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 16px;
+  margin-top: -4px;
+  border-radius: 8px;
+  background: var(--pg-handle);
+  box-shadow: 0 1px 4px #0003;
+}
+.pg-range input::-moz-range-thumb {
+  width: 34px;
+  height: 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--pg-handle);
+  box-shadow: 0 1px 4px #0003;
+}
+
+.folio-playground fieldset {
+  display: grid;
+  border: 0;
+  margin: 12px 16px 0;
+  padding: 0;
+  min-width: 0;
+}
+.pg-main legend {
+  padding: 0;
+  margin-bottom: 6px;
+  color: var(--pg-soft);
+  font-size: 13px;
+}
+.pg-options {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 12px;
+}
+.pg-main :is(.pg-options, .pg-switches) label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.pg-main .pg-switches label {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.folio-playground fieldset input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--pg-subtle);
+  border-radius: 100px;
+  box-shadow: inset 0 0 0 1px #80808052;
+  width: 22px;
+  height: 22px;
+  transition: background-color 0.2s;
+}
+.folio-playground fieldset input:checked {
+  background-color: var(--pg-blue);
+}
+.pg-options svg {
+  position: absolute;
+  left: 4.5px;
+  pointer-events: none;
+  color: #fff;
+}
+.pg-options input:not(:checked) + svg {
+  display: none;
+}
+.folio-playground .pg-switches input {
+  width: 50px;
+  box-shadow: none;
+}
+.pg-switches input::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 18px;
+  border-radius: 100px;
+  background: white;
+  box-shadow: 0 1px 3px #0003;
+  transform: translate(2px, 2px);
+  transition: transform 0.2s;
+}
+.pg-switches input:checked::after {
+  transform: translate(20px, 2px);
+}
+
+@keyframes pg-unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+    border-radius: 48px;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes pg-switch {
+  from {
+    opacity: 0.15;
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-playground :is(.pg-panel, .pg-main) {
+    animation: none;
+  }
+}

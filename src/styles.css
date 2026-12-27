@@ -458,6 +458,11 @@ img {
   object-fit: contain;
   transition: transform 0.35s var(--ease);
 }
+.folio-link img {
+  border-radius: 2px;
+  transform: rotate(-6deg);
+  box-shadow: 1px 2px 4px #0004;
+}
 .edition-link:is(:hover, :focus-visible) img {
   transform: rotate(-8deg) scale(1.12);
 }
@@ -506,6 +511,34 @@ img {
     gap: 3px;
     min-width: 44px;
   }
+}
+@media (max-width: 520px) {
+  .dock .glass {
+    padding-inline: 6px;
+    font-size: 13px;
+    gap: 4px;
+    min-width: 42px;
+  }
+  .dock .edition-link {
+    flex-direction: column;
+    flex: 1;
+    font-size: 12px;
+    line-height: 14px;
+    margin-right: 5px;
+  }
+  .dock .edition-link:lang(en) {
+    text-transform: none;
+  }
+  .dock .edition-link img {
+    width: 22px;
+    height: 25px;
+  }
+  .dock .folio-link img { width: 17px; }
+}
+@media (max-width: 360px) {
+  .dock .glass { padding-inline: 3px; }
+  .dock .edition-link:lang(en) { font-size: 10.5px; }
+  .dock .home-button { padding-inline: 4px; }
 }
 .mark {
   display: block;
