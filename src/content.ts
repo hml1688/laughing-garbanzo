@@ -1,3 +1,5 @@
+import { projectoProject } from './projecto/project'
+
 export type Language = 'zh' | 'en'
 type CaseCopy = {
   category: string
@@ -162,8 +164,17 @@ const portfolio: Project[] = [
   },
 ]
 
-export const projectsFor = (language: Language) => portfolio.map((p) => ({ ...p, ...p[language] }))
-export type LocalProject = ReturnType<typeof projectsFor>[number]
+export type LocalProject = Project & CaseCopy
+
+export const projectsFor = (language: Language) => [
+  {
+    id: projectoProject.id,
+    name: projectoProject.name,
+    category: language === 'zh' ? '多模态桌面 AI 助手' : 'Multimodal desktop copilot',
+    layout: 'projecto' as const,
+  },
+  ...portfolio.map((p) => ({ ...p, ...p[language], layout: 'standard' as const })),
+]
 export const site = {
   phone: '+86 155 1181 2772',
   email: 'JennieHao1688@outlook.com',

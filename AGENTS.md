@@ -11,3 +11,6 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 ## Portfolio
 - Follow the desktop and mobile composition, type and interactions of https://www.tomdekoning.work/ with Jiajie Hao's identity and projects. Chinese by default, with an English switch.
 - Keep replacement covers under public/projects/ using the slugs in src/content.ts. Generated illustrations are concept visuals.
+- ProjecTo comes from the local qijie.wang portfolio. Keep its full interactive case study, using haojiajie.me's existing project carousel, language switch, close and next-project controls as the entry and navigation.
+- Keep the original homepage at /. Its navigation includes a bilingual 互动版 / Interactive link to the Dayeon-style portfolio at /desktop/. Keep the two layouts separate and share language preference, project content, assets and the full ProjecTo case.
+- Keep a bilingual 泳池版 / Pool link in the original homepage dock alongside 互动版. Load the 3D pool portfolio at /pool/ without replacing / or /desktop/. Share the existing language preference and project content.

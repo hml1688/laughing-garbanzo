@@ -1,0 +1,66 @@
+.project .browser-track {
+  --rd: 0.12s;
+  flex: none;
+}
+.project .doc {
+  position: relative;
+}
+.project .doc:lang(zh) :is(h2, h3) {
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+.project .doc:lang(zh) p {
+  line-height: 1.55;
+}
+.project .meta {
+  row-gap: 8px;
+}
+.project .meta li {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.project .media figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  border-radius: 4px;
+  padding: 4px 7px;
+  background: rgb(255 255 255 / 85%);
+  color: rgb(0 0 0 / 60%);
+  font-size: 11px;
+}
+.project .chrome__nav :is(button, a) {
+  padding: 6px;
+  margin: -6px;
+}
+.project .chrome__nav :is(button:enabled, a):hover {
+  color: var(--ink);
+}
+.project .chrome__nav button:disabled {
+  cursor: default;
+}
+.project-head button:hover svg {
+  transform: translate(1px, -1px);
+}
+.project .tab:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 370px) {
+  .project .chrome__tabs .tab:not(.is-active) {
+    flex-basis: 38px;
+  }
+  .project .chrome__tabs .tab.is-active {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 1101px) {
+  .project .doc {
+    padding-bottom: calc(70px + var(--case-overflow, 0px));
+  }
+}
+/* Keep the final chapter reachable even in an unusually tall portrait window. */
+.project .doc {
+  min-height: calc(var(--case-body-height, 0px) + 240px);
+  justify-content: space-between;
+}

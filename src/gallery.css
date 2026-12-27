@@ -113,6 +113,26 @@
   opacity: 0.8;
 }
 
+/* The light window in ProjecTo's cover sits directly behind the caption. */
+@media (orientation: landscape) {
+  .glass-carousel__caption[data-project='projecto'] p {
+    position: relative;
+    width: fit-content;
+    margin-inline: auto;
+    isolation: isolate;
+    opacity: 1;
+    text-shadow: 0 1px 4px #000;
+  }
+
+  .glass-carousel__caption[data-project='projecto'] p::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1.8em -4em;
+    background: radial-gradient(ellipse closest-side, rgb(0 0 0 / 70%) 32%, transparent);
+  }
+}
+
 .glass-carousel__counter {
   bottom: 15%;
   font:

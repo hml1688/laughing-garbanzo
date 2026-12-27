@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useState,
   useEffect,
   useRef,
@@ -11,6 +13,10 @@ import { useMotion } from './motion'
 import { projectsFor, site, type Language, type LocalProject } from './content'
 import Gallery from './Gallery'
 import Monogram from './Monogram'
+import { paths } from './desktop/routes'
+import './styles.css'
+
+const ProjectoCaseStudy = lazy(() => import('./projecto/ProjectoCaseStudy'))
 
 const destinations = [
   ['info', '资料', 'Info'],
@@ -131,6 +137,7 @@ export function App() {
   const { go, lock } = useMotion()
   const zh = lang === 'zh'
   const projects = projectsFor(lang)
+  const activeCase = selected === null ? null : projects[selected]
   const info = [
     [zh ? '方向' : 'Focus', zh ? '具身智能、智能硬件' : 'Embodied AI, smart hardware'],
     [
@@ -163,9 +170,20 @@ export function App() {
       .map((id) => document.getElementById(id)!)
       .find((el) => el.getBoundingClientRect().top < innerHeight * 0.44)
     const top = anchor?.getBoundingClientRect().top
+    const reader = caseRef.current
+    const section = reader?.open
+      ? Array.from(reader.querySelectorAll('.matter-section, .next-case')).find((node) => {
+          const rect = node.getBoundingClientRect()
+          return rect.bottom > reader.clientHeight / 2 && rect.top < reader.clientHeight
+        })
+      : null
+    const sectionTop = section?.getBoundingClientRect().top
     setLang(zh ? 'en' : 'zh')
     requestAnimationFrame(() => {
       if (anchor && top != null) window.scrollBy(0, anchor.getBoundingClientRect().top - top)
+      if (reader?.open && section?.isConnected && sectionTop != null) {
+        reader.scrollTop += section.getBoundingClientRect().top - sectionTop
+      }
     })
   }
 
@@ -242,6 +260,14 @@ export function App() {
           aria-label={zh ? '回到首页' : 'Back to top'}
         >
           <span className="mark" />
+        </a>
+        <a className="glass edition-link desktop-link" href={paths.home}>
+          <img src="/portraits/avatar.webp" alt="" width="28" height="36" />
+          {zh ? '互动版' : 'Interactive'}
+        </a>
+        <a className="glass edition-link" href="/pool/">
+          <img src="/pool/duck.png" alt="" width="32" height="32" />
+          {zh ? '泳池版' : 'Pool'}
         </a>
         {menuButton}
       </nav>
@@ -455,10 +481,11 @@ export function App() {
       </footer>
       <dialog
         className="case-dialog"
+        data-layout={activeCase?.layout}
         ref={caseRef}
         data-lenis-prevent
         onCancel={dismiss}
-        aria-labelledby="case-title"
+        aria-label={activeCase?.name}
       >
         <div className="case-tools">
           <div className="glass">{locale}</div>
@@ -466,14 +493,21 @@ export function App() {
             {zh ? '关闭' : 'Close'}
           </button>
         </div>
-        {selected !== null && (
+        {selected !== null && activeCase && (
           <>
-            <CaseBody item={projects[selected]} zh={zh} />
+            {activeCase.layout === 'projecto' ? (
+              <Suspense fallback={<div className="case-loading" role="status">ProjecTo</div>}>
+                <ProjectoCaseStudy lang={lang} />
+              </Suspense>
+            ) : (
+              <CaseBody item={activeCase} zh={zh} />
+            )}
             <button
               className="next-case"
               onClick={() => {
                 setSelected((selected + 1) % projects.length)
-                if (caseRef.current) caseRef.current.scrollTop = 0
+                caseRef.current?.focus({ preventScroll: true })
+                caseRef.current?.scrollTo(0, 0)
               }}
             >
               {zh ? '下一个项目' : 'Next project'}

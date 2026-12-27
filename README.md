@@ -2,7 +2,25 @@
 
 React、TypeScript 和 Vite 单页站。中文为默认语言，访客切换后由浏览器保留偏好。项目图片、人像和字体都由本站加载。页面无需服务端数据库或 API 密钥。
 
-## 更换项目图
+## 互动版
+
+原版首页右下方的「互动版」链接与「菜单」并排显示。进入 `/desktop/` 后，可从页脚或手机菜单的「返回原版」切回。两种布局共用语言设置、项目内容与 ProjecTo 案例。互动版源码在 [src/desktop](src/desktop/)，独立构建时无需访问其他项目或端口。托管时需要让 `/desktop/` 及下级页面回退到 `index.html`，现有 Sites worker 已支持。
+
+互动版参考 [dayeon.design](https://dayeon.design/)。发布前请查阅[素材来源与授权说明](docs/sources.md)。
+
+## 泳池版
+
+原版首页导航中，点击带小黄鸭的「泳池版」进入 `/pool/`。泳池首页左上角「返回原版」回到 `/`。进入项目后，左上角标志先回到泳池。支持 `/pool/#about`、`/pool/#playground`、`/pool/#projecto` 等深链接，`/pool/#inquirer` 同样打开 ProjecTo。
+
+[泳池版源码](src/pool-edition/)按路径加载，复用本站的语言偏好、项目资料和完整案例。主题与本地留言分别使用 `pool-theme` 和 `jiajie-pool-notes`。部署时和互动版一样，需将 `/pool/` 的 HTML 请求回退到 `index.html`，模型等静态文件由原路径提供。参考代码及素材说明见[来源记录](docs/sources.md)。
+
+## ProjecTo
+
+「精选项目」第一张是从本地 `qijie.wang` 移植的 ProjecTo。轮播使用 [projecto.webp](public/projects/projecto.webp)。点击封面后，本站的详情弹窗按需加载[双语案例](src/projecto/ProjectoCaseStudy.tsx)，可在其中滚动浏览视频、操作三维机械臂和查看原型记录。案例沿用本站的语言、关闭和下一个项目控件。
+
+详情使用[独立素材目录](public/projects/projecto/)，包括高清封面、视频、三维模型和[手部模型署名](public/projects/projecto/models/hand-animation-test.license.txt)。开场的 10 段视频按文件名 `v1_s.mp4` 至 `v10_s.mp4` 排序。动画使用 Framer Motion，字体 Geist、Geist Mono 和 Orbitron 由本站提供。
+
+## 更换其余五个项目的图片
 
 将新图导出为 WebP，建议 16∶9 横图，宽 1600 像素以上，主体靠近中央。用新图覆盖表中同名文件，轮播和详情会同时更新。换成真实作品后，在 [项目内容](src/content.ts) 中将对应项目的 `concept` 改为 `false`，详情页就会隐藏 AI 概念图说明。
 
@@ -14,7 +32,7 @@ React、TypeScript 和 Vite 单页站。中文为默认语言，访客切换后�
 | PomodoZone · 专注计时器 | [pomodozone.webp](public/projects/pomodozone.webp) |
 | GreenRhythm · 植物养护 | [greenrhythm.webp](public/projects/greenrhythm.webp) |
 
-图片均用内置 ImageGen 生成。视觉示意图不代表实物尺寸或最终实现。原始提示词见 [项目图](docs/prompts.json) 和 [首屏人像](docs/portrait-notes.md)。
+上表五张图片均用内置 ImageGen 生成。视觉示意图不代表实物尺寸或最终实现。原始提示词见 [项目图](docs/prompts.json) 和 [首屏人像](docs/portrait-notes.md)。
 
 ## 个人资料
 

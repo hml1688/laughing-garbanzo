@@ -408,7 +408,7 @@ export default function Gallery({ projects, lang, onOpen, returnTo }: GalleryPro
         aria-label={zh ? '下一个项目' : 'Next project'}
         onClick={() => moveBy(1)}
       />
-      <div className="glass-carousel__caption" key={item.id}>
+      <div className="glass-carousel__caption" key={item.id} data-project={item.id}>
         <h3>
           {Array.from(title).map((c, i) =>
             c === 'O' ? (

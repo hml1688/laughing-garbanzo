@@ -1,0 +1,278 @@
+.room.case-reader {
+  --acc: var(--accent);
+  --accn: #73c2ff;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  color: var(--bg);
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  outline: none;
+}
+.case-reader::-webkit-scrollbar {
+  display: none;
+}
+.case-reader *,
+.case-reader *::before,
+.case-reader *::after {
+  box-sizing: border-box;
+}
+.reader-measure {
+  container-type: inline-size;
+  width: min(1300px, 100% - clamp(280px, 27.86vw + 40.4px, 397px));
+  margin-inline: auto;
+}
+.reader-story {
+  --s-block: 48px;
+  --s-head: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-block);
+  padding: 90px 0 max(90px, 27dvh);
+}
+.case-reader .case-media {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.case-reader button.case-media {
+  cursor: pointer;
+}
+.case-reader .case-media > :is(video, img) {
+  height: 100%;
+  object-fit: cover;
+}
+.case-reader .ptitle > span {
+  display: block;
+  margin-bottom: 10px;
+  font: 700 min(60px, 14.6cqi) / 1.04 var(--display);
+  letter-spacing: -0.035em;
+}
+.case-reader .case-name .pline {
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.case-reader .case-meta {
+  --acc: var(--accent);
+  min-height: 142px;
+}
+.case-reader .cm {
+  overflow-wrap: anywhere;
+}
+.case-reader .case-meta .cm-tools li {
+  height: auto;
+  min-height: calc(var(--t-m) * 1.35);
+}
+.case-reader .reader-section :is(h2, p) {
+  margin: 0;
+  max-width: none;
+  text-wrap: pretty;
+}
+.case-reader .reader-section p {
+  margin-top: 16px;
+  max-width: 74ch;
+}
+.reader-section small {
+  display: block;
+  margin-top: 20px;
+  color: var(--ink-muted);
+  font: 400 var(--t-s) / 1.5 var(--sans);
+}
+.study-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  margin-top: 14px;
+  border: none;
+  font: 500 var(--t-m) / 1.4 var(--sans);
+  color: var(--acc);
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+:root[data-theme='night'] .study-link {
+  color: var(--accn);
+}
+.study-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.study-link svg {
+  flex: none;
+}
+.reader-figure {
+  margin: 0;
+}
+.reader-figure :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+.case-reader button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Align each stop with its paragraph, independent of the case's length. */
+.reader-nav {
+  --progress: 0;
+  position: fixed;
+  top: 50%;
+  left: 30px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  pointer-events: none;
+}
+.reader-nav[hidden] {
+  display: none;
+}
+.reader-nav::before,
+.reader-nav::after {
+  position: absolute;
+  content: '';
+  top: 16px;
+  bottom: 16px;
+  left: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--bg) 16%, transparent);
+}
+.reader-nav::after {
+  transform-origin: 50% 0;
+  transform: scaleY(var(--progress));
+  background: linear-gradient(#007aff, #26bbb4, #efac3f, #f56b70);
+}
+.reader-nav > svg {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  z-index: 1;
+  transform: translateY(calc(var(--stop) * 32px));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #4974f6;
+  background: transparent;
+  filter: drop-shadow(0 0 1px #fff);
+  border-radius: 50%;
+}
+.reader-nav button {
+  display: block;
+  border: none;
+  padding: 0 0 0 26px;
+  background: transparent;
+  cursor: pointer;
+  height: 32px;
+  color: var(--ink-muted);
+  font: 500 13px/1.25 var(--sans);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.reader-nav button:is([aria-current], :hover) {
+  color: var(--bg);
+}
+.reader-edge {
+  position: fixed;
+  inset-inline: 0;
+  mask-image: linear-gradient(var(--toward), #000 50%, transparent);
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  opacity: 0;
+  pointer-events: none;
+}
+.reader-edge.top {
+  --toward: to bottom;
+  height: 88px;
+  top: 0;
+}
+.reader-edge.bottom {
+  --toward: to top;
+  height: 120px;
+  bottom: 0;
+}
+@media (max-width: 859.98px) {
+  .reader-nav {
+    display: none;
+  }
+  .reader-measure {
+    width: calc(100% - 36px);
+    margin-inline: 20px 16px;
+  }
+  .reader-story {
+    padding: 64px 0 21dvh;
+    --s-block: 32px;
+  }
+  .reader-edge.top {
+    height: 84px;
+  }
+  .reader-edge.bottom {
+    height: 88px;
+  }
+}
+@container (max-width: 760px) {
+  .reader-story {
+    --s-block: 32px;
+  }
+  .case-reader .ptitle > span {
+    margin-bottom: 6px;
+  }
+  .reader-figure :is(img, video) {
+    border-radius: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-nav > svg {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .reader-edge {
+    display: none;
+  }
+}
+
+.reader-nav button[aria-current]::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  transform: translateY(1px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #4974f6;
+  background: white;
+}
+.reader-nav button[aria-current] {
+  font-weight: 700;
+}
+@media (min-width: 860px) and (max-width: 1100px) {
+  .reader-nav {
+    left: 16px;
+  }
+}
+
+.reader-story .case-next {
+  margin-top: var(--s-block);
+}
+.reader-section h2::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #edb452, #e27855, #7389ed, #4056ac);
+  margin-bottom: 16px;
+}
+.reader-section h2 {
+  text-wrap: balance;
+}
