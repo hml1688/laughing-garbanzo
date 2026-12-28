@@ -6,6 +6,7 @@
     { "source": "/folio/", "destination": "/index.html" },
     { "source": "/pool", "destination": "/index.html" },
     { "source": "/pool/", "destination": "/index.html" },
+    { "source": "/desktop/", "destination": "/index.html" },
     { "source": "/desktop/:path*", "destination": "/index.html" }
   ]
 }
